@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Perusahaan - Sistem HRIS & Manpower Planning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0E7C47',
+              dark: '#0A6238',
+              light: '#169658',
+              mint: '#E7F5EE',
+              mintHover: '#D6EFE2',
+              bg: '#F4F8F6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F8F6;
+      color: #1E293B;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .hero-banner {
+      background: linear-gradient(125deg, #0D7A45 0%, #138B51 55%, #1E9E60 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      border: 28px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      right: 120px;
+      bottom: -90px;
+      width: 180px;
+      height: 180px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-card-shadow {
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.14);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- TOP NAVBAR (Matching Screenshot Exactly) -->
+  <header class="bg-[#0E7C47] text-white h-16 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-3">
+      <!-- Sidebar Toggle (Works on both Mobile & Desktop) -->
+      <button id="mobileMenuBtn" onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Buka / Tutup Menu" title="Buka / Tutup Sidebar">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <!-- Optional Breadcrumb / Sync Status on Top Left -->
+      <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-emerald-100 bg-white/10 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span>Terintegrasi dengan Dashboard Dept. Produksi</span>
+      </div>
+    </div>
+
+    <!-- Right User & Notification Controls -->
+    <div class="flex items-center gap-4">
+      <!-- Notification Bell with Badge '7' -->
+      <button onclick="showToast('7 notifikasi pembaruan data produksi & HR tersedia')" class="relative p-2 rounded-full hover:bg-white/10 transition-colors">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <span class="absolute top-1 right-1 bg-[#EF4444] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">7</span>
+      </button>
+
+      <!-- User Profile Block -->
+      <div class="flex items-center gap-3 pl-2 border-l border-white/15">
+        <div class="w-9 h-9 rounded-full bg-white text-[#0E7C47] font-bold text-xs flex items-center justify-center shadow-sm">
+          FF
+        </div>
+        <div class="hidden md:block leading-tight">
+          <div class="text-xs font-bold tracking-wide uppercase">FULAN/FULANAH</div>
+          <div class="text-[10px] text-emerald-100 font-medium tracking-wider uppercase mt-0.5">HUMAN EXPERIENCE</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY WRAPPER -->
+  <div class="flex flex-1 relative min-h-[calc(100vh-4rem)]">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 lg:top-16 left-0 z-40 w-[272px] h-[calc(100vh-4rem)] bg-white border-r border-slate-200/80 flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0 overflow-hidden">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#0E7C47] flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-slate-800 tracking-tight">PT PERUSAHAAN</div>
+            <div class="text-[10px] font-semibold text-slate-400 tracking-wider">HRIS & MANPOWER</div>
+          </div>
+        </div>
+        <button id="collapseSidebarBtn" onclick="toggleSidebar()" class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-colors" title="Sembunyikan Menu">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu List -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-[13px] pb-10">
+        <div class="px-3 pb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">MENU UTAMA</div>
+
+        <!-- 1. Dashboard (Existing Expandable) -->
+        <div>
+          <button onclick="toggleAccordion('menu-dashboard', 'chev-dashboard')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Dashboard</span>
+            </span>
+            <svg id="chev-dashboard" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="menu-dashboard" class="hidden pl-4 pr-1 py-1 space-y-1">
+            <button data-view="dashboard-produktivitas" onclick="switchView('dashboard-produktivitas')" class="nav-leaf w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+              <span class="w-1 h-4 rounded-full bg-transparent indicator"></span>
+              <span>Dashboard Produktivitas</span>
+            </button>
+            <button onclick="showToast('Membuka Dashboard Karyawan')" class="w-full text-left px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-50 transition-colors pl-6">
+              Dashboard Karyawan
+            </button>
+            <button onclick="showToast('Membuka Dashboard Sasaran Mutu')" class="w-full text-left px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-50 transition-colors pl-6">
+              Dashboard Sasaran Mutu
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. NEW MENU: MANPOWER (Highlighted & Expanded by Default) -->
+        <div class="pt-0.5">
+          <button id="btn-manpower-root" onclick="toggleAccordion('menu-manpower', 'chev-manpower')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#E7F5EE] text-[#0E7C47] font-semibold transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-[#0E7C47]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <span>Manpower</span>
+              <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#0E7C47] text-white">Baru</span>
+            </span>
+            <svg id="chev-manpower" class="w-4 h-4 text-[#0E7C47] rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Sub-menus of Manpower -->
+          <div id="menu-manpower" class="pl-3 pr-1 py-1.5 space-y-1 border-l-2 border-emerald-100 ml-4 mt-1">
+            <!-- Sub-menu 0: Dashboard Visualisasi Pemenuhan Manpower Bulanan -->
+            <button data-view="dashboard-manpower" onclick="switchView('dashboard-manpower')" class="nav-leaf w-full text-left px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium transition-colors flex items-center gap-2">
+              <span class="w-1 h-5 rounded-full bg-transparent indicator shrink-0"></span>
+              <span class="flex flex-col">
+                <span>Dashboard</span>
+                <span class="text-[10px] text-emerald-600 font-normal">Pemenuhan Bulanan</span>
+              </span>
+            </button>
+
+            <!-- Sub-menu 1: Standar Target Produksi (Has 3 Sub-submenus) -->
+            <div>
+              <button onclick="toggleAccordion('submenu-standar', 'chev-standar')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium transition-colors text-left">
+                <span class="flex flex-col">
+                  <span class="leading-snug">Standar Target Produksi</span>
+                  <span class="text-[10px] text-emerald-600 font-normal flex items-center gap-1 mt-0.5">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    Dept. Produksi
+                  </span>
+                </span>
+                <svg id="chev-standar" class="w-3.5 h-3.5 text-slate-400 rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <!-- 3 Sub-submenus -->
+              <div id="submenu-standar" class="pl-2.5 py-1 space-y-1 border-l border-slate-200 ml-2.5 mt-0.5">
+                <button data-view="standar-pengolahan" onclick="switchView('standar-pengolahan')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>Standar Target Pengolahan</span>
+                </button>
+                <button data-view="standar-primer" onclick="switchView('standar-primer')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>Standar Target Primer</span>
+                </button>
+                <button data-view="standar-sekunder" onclick="switchView('standar-sekunder')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>Standar Target Sekunder</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-menu 2: Planning Produksi -->
+            <button data-view="planning-produksi" onclick="switchView('planning-produksi')" class="nav-leaf w-full text-left px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium transition-colors flex items-center gap-2">
+              <span class="w-1 h-5 rounded-full bg-transparent indicator shrink-0"></span>
+              <span class="flex flex-col">
+                <span>Planning Produksi</span>
+                <span class="text-[10px] text-emerald-600 font-normal flex items-center gap-1">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                  Dept. Produksi
+                </span>
+              </span>
+            </button>
+
+            <!-- Sub-menu 3: Kebutuhan Manpower (Has 4 Sub-submenus: Produksi, QR&D, Engineering, Supply Chain) -->
+            <div>
+              <button onclick="toggleAccordion('submenu-kebutuhan', 'chev-kebutuhan')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium transition-colors text-left">
+                <span class="flex flex-col">
+                  <span class="leading-snug">Kebutuhan Manpower Operasional</span>
+                  <span class="text-[10px] text-emerald-600 font-normal mt-0.5">4 Departemen</span>
+                </span>
+                <svg id="chev-kebutuhan" class="w-3.5 h-3.5 text-slate-400 rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <!-- 4 Sub-submenus -->
+              <div id="submenu-kebutuhan" class="pl-2.5 py-1 space-y-1 border-l border-slate-200 ml-2.5 mt-0.5">
+                <button data-view="kebutuhan-manpower" onclick="switchView('kebutuhan-manpower')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg bg-[#E7F5EE] text-[#0E7C47] font-semibold text-xs transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-[#0E7C47] indicator shrink-0"></span>
+                  <span>Produksi</span>
+                </button>
+                <button data-view="kebutuhan-qrd" onclick="switchView('kebutuhan-qrd')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>QR&D</span>
+                </button>
+                <button data-view="kebutuhan-engineering" onclick="switchView('kebutuhan-engineering')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>Engineering</span>
+                </button>
+                <button data-view="kebutuhan-supply-chain" onclick="switchView('kebutuhan-supply-chain')" class="nav-leaf w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <span class="w-1 h-3.5 rounded-full bg-transparent indicator shrink-0"></span>
+                  <span>Supply Chain</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Existing Menus from Screenshot -->
+        <button onclick="showToast('Modul Keagamaan')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            <span>Keagamaan</span>
+          </span>
+        </button>
+
+        <button onclick="showToast('Modul Personalia')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>
+            <span>Personalia</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Rekrutmen')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+            <span>Rekrutmen</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Hubungan Industrial')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <span>Hubungan Industrial</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Learning & Development')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>
+            <span>Learning & Development</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Presensi')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <span>Presensi</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Compensation & Benefit')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>Compensation & Benefit</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Remunerasi')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+            <span>Remunerasi</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="showToast('Modul Management Proyek')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
+            <span>Management Proyek</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 w-full space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 0: DASHBOARD VISUALISASI PEMENUHAN MANPOWER TIAP BULAN         -->
+      <!-- =================================================================== -->
+      <section id="view-dashboard-manpower" class="view-section hidden space-y-6 fade-in">
+        <div class="hero-banner rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-emerald-100">
+              <span>MANPOWER • DASHBOARD PEMENUHAN BULANAN</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard Pemenuhan Manpower</h1>
+            <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl">
+              Rancangan awal visualisasi perbandingan Manpower Tersedia (database karyawan aktif) terhadap Kebutuhan Manpower Operasional setiap bulan.
+            </p>
+          </div>
+          <div class="z-10 flex flex-wrap items-center gap-2">
+            <select id="dashMpPeriodFilter" onchange="renderDashboardManpowerView()" class="bg-white text-slate-800 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-xs focus:outline-none">
+              <option value="BULANAN">Per Bulan</option>
+              <option value="MINGGUAN">Per Minggu</option>
+              <option value="HARIAN">Per Hari</option>
+            </select>
+            <select id="dashMpDeptFilter" onchange="renderDashboardManpowerView()" class="bg-white text-slate-800 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-xs focus:outline-none">
+              <option value="ALL">Semua Departemen</option>
+              <option value="PRODUKSI">Produksi</option>
+              <option value="QRD">QR&D</option>
+              <option value="ENGINEERING">Engineering</option>
+              <option value="SUPPLY_CHAIN">Supply Chain</option>
+            </select>
+            <select id="dashMpYearFilter" onchange="renderDashboardManpowerView()" class="bg-white/15 backdrop-blur-sm border border-white/25 text-white rounded-xl px-3.5 py-2 text-xs font-semibold focus:outline-none">
+              <option value="2026" class="text-slate-800">Tahun 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1 KPI Ringkasan -->
+        <div id="dashMpKpiGrid" class="grid grid-cols-1 gap-4"></div>
+
+        <!-- Area Grafik Visualisasi -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+          <!-- Visualisasi Utama: Tingkat Pemenuhan (%) -->
+          <div class="xl:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+            <div>
+              <h2 id="dashMpFulfillmentTitle" class="text-sm sm:text-base font-bold text-slate-800">Tingkat Pemenuhan (%)</h2>
+              <p class="text-xs text-slate-500">Rasio Tersedia ÷ Kebutuhan × 100% (target ≥ 100%).</p>
+            </div>
+            <div id="dashMpFulfillmentBars" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Visualisasi Sekunder: Manpower Tersedia vs Kebutuhan -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+            <div class="flex flex-col gap-2">
+              <div>
+                <h2 id="dashMpBarChartTitle" class="text-sm sm:text-base font-bold text-slate-800">Perbandingan Manpower Tersedia vs Kebutuhan (Jan–Des)</h2>
+                <p class="text-xs text-slate-500">Data simulasi untuk diskusi rancangan awal visualisasi.</p>
+              </div>
+              <div class="flex items-center gap-4 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1.5 text-slate-600">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#0E7C47]"></span> Tersedia
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-slate-600">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-indigo-500"></span> Kebutuhan
+                </span>
+              </div>
+            </div>
+            <div id="dashMpBarChart" class="w-full overflow-x-auto pt-2"></div>
+          </div>
+        </div>
+
+        <!-- Tabel Rincian Periode -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="dashMpTableTitle" class="text-sm sm:text-base font-bold text-slate-800">Rekap Pemenuhan Manpower Bulanan</h3>
+              <p class="text-xs text-slate-500">Kolom Realisasi disiapkan untuk integrasi data presensi / inputan realisasi di tahap berikutnya.</p>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <th id="dashMpTablePeriodCol" class="py-3 px-4">Bulan</th>
+                  <th class="py-3 px-4 text-center">Manpower Tersedia</th>
+                  <th class="py-3 px-4 text-center">Kebutuhan Manpower</th>
+                  <th class="py-3 px-4 text-center">Gap / Selisih</th>
+                  <th class="py-3 px-4 text-center">% Pemenuhan</th>
+                  <th class="py-3 px-4 text-center">Realisasi Manpower</th>
+                </tr>
+              </thead>
+              <tbody id="dashMpMonthlyTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: KEBUTUHAN MANPOWER - PRODUKSI (RENTANG TANGGAL DINAMIS)     -->
+      <!-- =================================================================== -->
+      <section id="view-kebutuhan-manpower" class="view-section space-y-6 fade-in">
+        <!-- Hero Banner -->
+        <div class="hero-banner rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-emerald-100">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <span>MANPOWER • KEBUTUHAN MANPOWER • PRODUKSI </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Kebutuhan MP Operasional - Produksi</h1>
+            
+          </div>
+          <div class="z-10 self-start md:self-center">
+            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-xs font-medium flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <span>Senin, 14 Desember 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Colored Summary KPI Cards (Consistent with Dashboard Produktivitas) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Card 1: Emerald Green -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#0F7B46] to-[#179658] p-5 text-white kpi-card-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-xs font-medium text-emerald-100">Produk Terjadwal (Aktif)</div>
+                <div id="kpiActiveProducts" class="text-2xl sm:text-3xl font-bold mt-1.5 tracking-tight">4 Item</div>
+                <div id="kpiPeriodSubtitle" class="text-[10px] text-emerald-100/90 uppercase tracking-wider mt-1">SELASA, 1 DESEMBER 2026</div>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
+              <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">HANYA PLANNING AKTIF</span>
+              <button onclick="switchView('planning-produksi')" class="text-[11px] font-medium text-emerald-50 hover:text-white">
+                Cek PPIC →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Royal Blue -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#1665D8] to-[#2379F2] p-5 text-white kpi-card-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-xs font-medium text-blue-100">Total Manpower Tersedia</div>
+                <div id="kpiTotalExisting" class="text-2xl sm:text-3xl font-bold mt-1.5 tracking-tight">68 Orang</div>
+                <div class="text-[10px] text-blue-100/90 uppercase tracking-wider mt-1">PENGOLAHAN • PRIMER • SEKUNDER</div>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
+              <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">AUTO DATABASE</span>
+              <span class="text-[11px] font-medium text-blue-50">Karyawan Aktif HR</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Warm Amber / Gold -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#B4690E] to-[#D48019] p-5 text-white kpi-card-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <div id="kpiTotalNeededTitle" class="text-xs font-medium text-amber-100">Total Kebutuhan Manpower</div>
+                <div id="kpiTotalNeeded" class="text-2xl sm:text-3xl font-bold mt-1.5 tracking-tight">0 Orang</div>
+                <div class="text-[10px] text-amber-100/90 uppercase tracking-wider mt-1">AKUMULASI 3 PROSES</div>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
+              <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">OTOMATIS TERHITUNG</span>
+              <span class="text-[11px] font-medium text-amber-50">Per Hari + Cleaning</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Purple -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#6D48C5] to-[#835CE0] p-5 text-white kpi-card-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-xs font-medium text-purple-100">Gap / Selisih Manpower</div>
+                <div id="kpiTotalGap" class="text-2xl sm:text-3xl font-bold mt-1.5 tracking-tight">0 Orang</div>
+                <div id="kpiGapStatusSub" class="text-[10px] text-purple-100/90 uppercase tracking-wider mt-1">TERSEDIA VS KEBUTUHAN</div>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
+              <span id="kpiGapBadge" class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">SEIMBANG</span>
+              <span class="text-[11px] font-medium text-purple-50">Tersedia - Kebutuhan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Table Card for Kebutuhan Manpower (Filtered Active Planned Products Only) -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-5 min-w-0">
+          <!-- Period Selector Bar (Tanggal Mulai & Tanggal Akhir) -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <h2 id="mpSectionTitle" class="text-base font-bold text-slate-800">Daftar Produk Terjadwal & Kebutuhan Manpower — Selasa, 1 Desember 2026</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pilih <strong>Tanggal Mulai</strong> & <strong>Tanggal Akhir</strong> sama untuk tampilan harian, atau berbeda untuk tampilan rentang tanggal per hari.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2">
+                <label for="filterStartDate" class="text-xs text-slate-500 font-medium">Tanggal Mulai:</label>
+                <input type="date" id="filterStartDate" value="2026-12-01" onchange="onProduksiDateRangeChange()" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#0E7C47]" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="filterEndDate" class="text-xs text-slate-500 font-medium">Tanggal Akhir:</label>
+                <input type="date" id="filterEndDate" value="2026-12-01" onchange="onProduksiDateRangeChange()" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#0E7C47]" />
+              </div>
+              <button onclick="syncFromProduction()" class="bg-[#0E7C47] hover:bg-[#0A6238] text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                <span>Sync PPIC</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Table Controls (Show entries & Search) -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span>Show</span>
+              <select class="border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 bg-white">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select>
+              <span>entries</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="searchMpInput" onkeyup="renderManpowerView()" placeholder="Cari produk / proses..." class="border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#0E7C47]" />
+            </div>
+          </div>
+
+          <!-- Dynamic Grouped Table for Kebutuhan Manpower -->
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead id="mpTableHead">
+                <!-- Populated by JS -->
+              </thead>
+              <tbody id="mpTableBody" class="divide-y divide-slate-100 bg-white">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DEDICATED SUMMARY COMPARISON CARD: Ringkasan Kebutuhan vs Manpower Existing & Gap -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#E7F5EE] text-[#0E7C47] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-slate-800">Rekap Struktur Departemen Produksi (Sub-Departemen & Bagian)</h3>
+                <p class="text-xs text-slate-500">Perbandingan seluruh bagian pada Departemen Produksi. Bagian <strong>Pengolahan</strong>, <strong>Primer</strong>, dan <strong>Sekunder</strong> terhitung otomatis dari PPIC.</p>
+              </div>
+            </div>
+
+            <!-- Legend for Gap Status -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-medium border border-rose-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Kurang MP (-)
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sesuai (0)
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-medium border border-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Surplus (+)
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr id="mpSummaryComparisonHead" class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <th class="py-3.5 px-4">Sub-Departemen</th>
+                  <th class="py-3.5 px-4">Bagian</th>
+                  <th class="py-3.5 px-4 text-center">Manpower Tersedia</th>
+                  <th class="py-3.5 px-4 text-center">Kebutuhan Manpower</th>
+                  <th class="py-3.5 px-4 text-center">Gap / Selisih</th>
+                  <th class="py-3.5 px-4 text-center">Realisasi Manpower<br><span class="text-[10px] font-normal text-slate-400">(Presensi / Inputan)</span></th>
+                </tr>
+              </thead>
+              <tbody id="mpSummaryComparisonBody" class="divide-y divide-slate-100 bg-white">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1B: KEBUTUHAN MANPOWER - NON-PRODUKSI (QR&D / ENG / SC)        -->
+      <!-- =================================================================== -->
+      <section id="view-kebutuhan-dept-other" class="view-section hidden space-y-6 fade-in">
+        <div class="hero-banner rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-emerald-100">
+              <span id="otherDeptBreadcrumb">MANPOWER • KEBUTUHAN MP OPERASIONAL • QR&D</span>
+            </div>
+            <h1 id="otherDeptHeroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">Kebutuhan MP Operasional — QR&D</h1>
+            <p id="otherDeptHeroDesc" class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl">
+              Perencanaan dan pemantauan rasio kebutuhan tenaga kerja berdasarkan beban aktivitas unit kerja.
+            </p>
+          </div>
+          <div class="z-10">
+            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-xs font-medium flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <span>Senin, 14 Desember 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <h2 id="otherDeptTableTitle" class="text-base font-bold text-slate-800">Struktur Unit & Parameter Kebutuhan Manpower — QR&D</h2>
+              <p id="otherDeptTableSubtitle" class="text-xs text-slate-500 mt-0.5">Pilih Tanggal Mulai & Tanggal Akhir sama untuk tampilan harian, atau berbeda untuk tampilan rentang tanggal.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2">
+                <label for="otherStartDate" class="text-xs text-slate-500 font-medium">Tanggal Mulai:</label>
+                <input type="date" id="otherStartDate" value="2026-12-01" onchange="onOtherDateRangeChange()" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#0E7C47]" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="otherEndDate" class="text-xs text-slate-500 font-medium">Tanggal Akhir:</label>
+                <input type="date" id="otherEndDate" value="2026-12-01" onchange="onOtherDateRangeChange()" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#0E7C47]" />
+              </div>
+              <button onclick="switchView('kebutuhan-manpower')" class="bg-[#0E7C47] hover:bg-[#0A6238] text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors">
+                ← Kebutuhan Manpower Produksi
+              </button>
+            </div>
+          </div>
+
+          <!-- Rekap Struktur Unit Card Header (For QR&D / Engineering Rekap Section) -->
+          <div id="qrdRekapDividerHeader" class="hidden pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="otherRekapDividerTitle" class="text-sm font-bold text-slate-800">Rekap Struktur Departemen QR&D (Sub-Departemen & Bagian)</h3>
+              <p id="otherRekapDividerDesc" class="text-[11px] text-slate-500">Manpower Tersedia ditarik otomatis dari database karyawan aktif. Kebutuhan manpower dapat di-adjust sesuai kebutuhan.</p>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <th class="py-3.5 px-4 text-center">No</th>
+                  <th class="py-3.5 px-4">Departemen</th>
+                  <th class="py-3.5 px-4">Sub-Departemen</th>
+                  <th class="py-3.5 px-4">Bagian</th>
+                  <th class="py-3.5 px-4 text-center">Manpower Tersedia</th>
+                  <th class="py-3.5 px-4 text-center">Kebutuhan Manpower</th>
+                  <th class="py-3.5 px-4 text-center">Gap / Selisih</th>
+                  <th class="py-3.5 px-4 text-center">Realisasi Manpower<br><span class="text-[10px] font-normal text-slate-400">(Presensi / Inputan)</span></th>
+                </tr>
+              </thead>
+              <tbody id="otherDeptTableBody" class="divide-y divide-slate-100 bg-white">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: STANDAR TARGET PRODUKSI (3 SUB-SUBMENU)                     -->
+      <!-- =================================================================== -->
+      <section id="view-standar-target" class="view-section hidden space-y-6 fade-in">
+        <div class="hero-banner rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-emerald-100">
+              <span>MANPOWER • STANDAR TARGET PRODUKSI (SYNC DEPT. PRODUKSI)</span>
+            </div>
+            <h1 id="standarHeroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">Standar Target Pengolahan</h1>
+            <p id="standarHeroDesc" class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl">
+              Data standar kapasitas produksi dan kebutuhan operator (OPT) dari Dashboard Dept. Produksi.
+            </p>
+          </div>
+          <div class="z-10">
+            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-xs font-medium flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <span>Kamis, 10 Desember 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs for 3 Sub-submenus -->
+        <div class="border-b border-slate-200 flex items-center gap-6 overflow-x-auto">
+          <button id="tab-standar-pengolahan" onclick="switchView('standar-pengolahan')" class="pb-3 border-b-2 border-[#0E7C47] text-[#0E7C47] font-semibold text-xs sm:text-sm whitespace-nowrap">
+            Standar Target Pengolahan
+          </button>
+          <button id="tab-standar-primer" onclick="switchView('standar-primer')" class="pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm whitespace-nowrap">
+            Standar Target Primer
+          </button>
+          <button id="tab-standar-sekunder" onclick="switchView('standar-sekunder')" class="pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm whitespace-nowrap">
+            Standar Target Sekunder
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span>Show</span>
+              <select class="border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 bg-white">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select>
+              <span>entries</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="searchStandarInput" onkeyup="renderStandarTargetView(currentStandarKey)" placeholder="Cari produk / kode / metode..." class="border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#0E7C47]" />
+              <button onclick="showToast('Data Standar Target Produksi disinkronkan dari Dept. Produksi')" class="bg-[#0E7C47] hover:bg-[#0A6238] text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl">
+                Sync Ulang
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead id="standarTableHead"></thead>
+              <tbody id="standarTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: PLANNING PRODUKSI (INPUT PLANING PPIC)                      -->
+      <!-- =================================================================== -->
+      <section id="view-planning-produksi" class="view-section hidden space-y-6 fade-in">
+        <div class="hero-banner rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-emerald-100">
+              <span>MANPOWER • PLANNING PRODUKSI (INPUT PLANING PPIC)</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Planning Produksi (PPIC)</h1>
+            <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl">
+              Data jadwal batch dan kuantitas order produksi yang ditarik langsung dari modul Input Planing PPIC Dept. Produksi.
+            </p>
+          </div>
+          <div class="z-10">
+            <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-xs font-medium flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <span>Kamis, 10 Desember 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span>Show</span>
+              <select class="border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 bg-white">
+                <option>10</option>
+                <option>25</option>
+              </select>
+              <span>entries</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="searchPlanningInput" onkeyup="renderPlanningTable()" placeholder="Cari produk / No BETS / kode..." class="border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#0E7C47]" />
+              <button onclick="showToast('Data Input Planing PPIC berhasil disinkronkan')" class="bg-[#0E7C47] hover:bg-[#0A6238] text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl">
+                Sync PPIC
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <th class="py-3.5 px-3 text-center">No</th>
+                  <th class="py-3.5 px-3 text-center">Kode</th>
+                  <th class="py-3.5 px-4">Produk</th>
+                  <th class="py-3.5 px-3 text-center">Tanggal</th>
+                  <th class="py-3.5 px-3 text-center">No BETS</th>
+                  <th class="py-3.5 px-3 text-center">Order</th>
+                  <th class="py-3.5 px-3 text-center">UOM</th>
+                  <th class="py-3.5 px-3 text-center">Bulan</th>
+                  <th class="py-3.5 px-3 text-center">Output SK</th>
+                  <th class="py-3.5 px-3 text-center">Status SK</th>
+                  <th class="py-3.5 px-3 text-center">Tgl CLOSE SK</th>
+                  <th class="py-3.5 px-3 text-center">Yield</th>
+                  <th class="py-3.5 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="planningTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL NAVIGATION & UI HELPERS
+    // =========================================================================
+    let currentView = 'kebutuhan-manpower';
+    let currentStandarKey = 'standar-pengolahan';
+    let isDesktopSidebarCollapsed = false;
+
+    // Generate inclusive list of 'YYYY-MM-DD' strings from startDate to endDate
+    function buildDateRangeList(startStr, endStr) {
+      const s = startStr || '2026-12-01';
+      let e = endStr || s;
+      if (e < s) e = s;
+      const result = [];
+      const cur = new Date(s + 'T00:00:00');
+      const end = new Date(e + 'T00:00:00');
+      let guard = 0;
+      while (cur <= end && guard < 92) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        result.push(`${y}-${m}-${d}`);
+        cur.setDate(cur.getDate() + 1);
+        guard++;
+      }
+      return result;
+    }
+
+    function formatShortColDate(dateStr) {
+      const parsed = new Date(dateStr + 'T00:00:00');
+      if (isNaN(parsed.getTime())) return { top: dateStr, sub: '' };
+      const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return {
+        top: days[parsed.getDay()],
+        sub: `${parsed.getDate()} ${months[parsed.getMonth()]}`,
+        dow: parsed.getDay()
+      };
+    }
+
+    function onProduksiDateRangeChange() {
+      const sEl = document.getElementById('filterStartDate');
+      const eEl = document.getElementById('filterEndDate');
+      if (sEl && eEl && eEl.value < sEl.value) {
+        eEl.value = sEl.value;
+      }
+      renderManpowerView();
+    }
+
+    function onOtherDateRangeChange() {
+      const sEl = document.getElementById('otherStartDate');
+      const eEl = document.getElementById('otherEndDate');
+      if (sEl && eEl && eEl.value < sEl.value) {
+        eEl.value = sEl.value;
+      }
+      renderOtherDeptManpowerView(currentView);
+    }
+
+    function getPlannedItemsForDate(dateKey) {
+      if (ppicDailyScheduleByDate[dateKey]) {
+        return ppicDailyScheduleByDate[dateKey];
+      }
+      return [];
+    }
+
+    // Simulasi Master Bagian & Karyawan Aktif dari Database HRIS
+    const dbSupplyChainBagianList = [
+      { id: 'SC_FORKLIFT', subDept: 'WAREHOUSE', bagian: 'OP FORKLIFT', prosesRef: null, activeDbCount: 4, adjustedNeed: 4 },
+      { id: 'SC_DRIVER', subDept: 'WAREHOUSE', bagian: 'DRIVER TRUCK', prosesRef: null, activeDbCount: 3, adjustedNeed: 3 },
+      { id: 'SC_CHECKER', subDept: 'WAREHOUSE', bagian: 'CHECKER & HELPER', prosesRef: null, activeDbCount: 8, adjustedNeed: 8 },
+      { id: 'SC_ADMIN_WH', subDept: 'WAREHOUSE', bagian: 'ADMIN WAREHOUSE', prosesRef: null, activeDbCount: 2, adjustedNeed: 2 }
+    ];
+
+    const otherDeptDatasets = {
+      'kebutuhan-qrd': {
+        name: 'QR&D',
+        desc: 'Seluruh bagian pada Departemen QR&D menarik default jumlah karyawan aktif dari database dan dapat di-adjust sesuai kebutuhan.',
+        rows: [
+          { id: 'QRD_PENGOLAHAN', subDept: 'QC LINE', bagian: 'PENGOLAHAN', prosesRef: null, activeDbCount: 3, adjustedNeed: 3 },
+          { id: 'QRD_PRIMER', subDept: 'QC LINE', bagian: 'PRIMER', prosesRef: null, activeDbCount: 4, adjustedNeed: 4 },
+          { id: 'QRD_ADMIN_PRIMER', subDept: 'QC LINE', bagian: 'ADMIN PRIMER', prosesRef: null, activeDbCount: 1, adjustedNeed: 1 },
+          { id: 'QRD_SEKUNDER', subDept: 'QC LINE', bagian: 'SEKUNDER', prosesRef: null, activeDbCount: 4, adjustedNeed: 4 },
+          { id: 'QRD_ADMIN_SEKUNDER', subDept: 'QC LINE', bagian: 'ADMIN SEKUNDER', prosesRef: null, activeDbCount: 1, adjustedNeed: 1 },
+          { id: 'QRD_SAMPLING', subDept: 'QC SAMPLING & LAB', bagian: 'PETUGAS SAMPLING', prosesRef: null, activeDbCount: 4, adjustedNeed: 4 },
+          { id: 'QRD_ADMIN_LAB', subDept: 'QC SAMPLING & LAB', bagian: 'ADMIN SAMPLING&LAB', prosesRef: null, activeDbCount: 2, adjustedNeed: 2 }
+        ]
+      },
+      'kebutuhan-supply-chain': {
+        name: 'Supply Chain',
+        desc: 'Daftar Sub-Departemen & Bagian Supply Chain ditarik otomatis dari database karyawan aktif, dengan kebutuhan manpower yang dapat di-adjust.',
+        rows: dbSupplyChainBagianList
+      },
+      'kebutuhan-engineering': {
+        name: 'Engineering',
+        desc: 'Seluruh bagian pada Departemen Engineering menarik default jumlah karyawan aktif dari database dan dapat di-adjust sesuai kebutuhan.',
+        rows: [
+          { id: 'ENG_TEKNISI', subDept: '-', bagian: 'TEKNISI', isEngineeringRule: false, activeDbCount: 8, adjustedNeed: 8 }
+        ]
+      }
+    };
+
+    const standarDatasets = {
+      'standar-pengolahan': {
+        title: 'Standar Target Pengolahan',
+        desc: 'Data standar kapasitas pengolahan, ukuran bets, dan kebutuhan operator (OPT) dari Dashboard Dept. Produksi.',
+        rows: [
+          { kode: 'MH', produk: 'MHS', bets: '2.954.000', uom: 'ml', senJum: '2.954.000', sabtu: '2.954.000', opt: 8, active: true },
+          { kode: 'MN', produk: 'PENGOLAHAN MHS NANO', bets: '2.688,14', uom: 'Lt', senJum: '2.688,14', sabtu: '2.688,14', opt: 2, active: true },
+          { kode: 'RN', produk: 'REAKTOR NANO MHS', bets: '750', uom: 'Lt', senJum: '750', sabtu: '750', opt: 1, active: true }
+        ]
+      },
+      'standar-primer': {
+        title: 'Standar Target Primer',
+        desc: 'Data standar kapasitas pengemasan primer dan kebutuhan operator (OPT) dari Dashboard Dept. Produksi.',
+        rows: [
+          { kode: 'MH', produk: 'MINYAK HERBA SINERGI', bets: '29.540', uom: 'Pcs', senJum: '36.036', sabtu: '25.116', opt: 2, active: true },
+          { kode: 'MO', produk: 'MINYAK HERBA SINERGI HOT', bets: '15.000', uom: 'Pcs', senJum: '10.296', sabtu: '7.176', opt: 5, active: true },
+          { kode: 'MK', produk: 'MINYAK HERBA SINERGI KIDS', bets: '10.000', uom: 'Pcs', senJum: '10.296', sabtu: '7.176', opt: 5, active: true },
+          { kode: 'MS', produk: 'MHS SENSATIA', bets: '10.000', uom: 'Pcs', senJum: '10.296', sabtu: '7.176', opt: 5, active: true },
+          { kode: 'SK', produk: 'SARI KURMA', bets: '20.000', uom: 'Pcs', senJum: '23.760', sabtu: '16.560', opt: 5, active: true },
+          { kode: 'FT', produk: 'FITAGO', bets: '10.000', uom: 'Pcs', senJum: '23.760', sabtu: '16.560', opt: 5, active: true },
+          { kode: 'JC', produk: 'JANNATEE COOL', bets: '400', uom: 'Pcs', senJum: '13.860', sabtu: '9.660', opt: 3, active: true }
+        ]
+      },
+      'standar-sekunder': {
+        title: 'Standar Target Sekunder',
+        desc: 'Data standar kapasitas pengemasan sekunder dan kebutuhan operator (OPT) dari Dashboard Dept. Produksi.',
+        rows: [
+          { kode: 'MH', produk: 'MINYAK HERBA SINERGI', bets: '29.540', uom: 'Pcs', senJum: '39.600', sabtu: '27.600', opt: 8, active: true },
+          { kode: 'SK', produk: 'SARI KURMA', bets: '20.000', uom: 'Pcs', senJum: '20.988', sabtu: '14.628', opt: 11, active: true },
+          { kode: 'RD', produk: 'REDANGIN', bets: '3.383', uom: 'box', senJum: '4.752', sabtu: '3.312', opt: 11, active: true },
+          { kode: 'MA', produk: 'MAHKOTA DARA', bets: '2.575', uom: 'box', senJum: '4.752', sabtu: '3.312', opt: 11, active: true },
+          { kode: 'FT', produk: 'FITAGO', bets: '10.000', uom: 'Pcs', senJum: '10.692', sabtu: '7.452', opt: 11, active: true },
+          { kode: 'MP', produk: 'MADU HABBAT', bets: '7.200', uom: 'Pcs', senJum: '20.988', sabtu: '14.628', opt: 8, active: true }
+        ]
+      }
+    };
+
+    function renderStandarTargetView(key) {
+      const targetKey = standarDatasets[key] ? key : 'standar-pengolahan';
+      currentStandarKey = targetKey;
+      const ds = standarDatasets[targetKey];
+
+      const titleEl = document.getElementById('standarHeroTitle');
+      const descEl = document.getElementById('standarHeroDesc');
+      if (titleEl) titleEl.textContent = ds.title;
+      if (descEl) descEl.textContent = ds.desc;
+
+      ['standar-pengolahan', 'standar-primer', 'standar-sekunder'].forEach(tabKey => {
+        const tabBtn = document.getElementById(`tab-${tabKey}`);
+        if (!tabBtn) return;
+        const isActive = tabKey === targetKey;
+        tabBtn.classList.toggle('border-[#0E7C47]', isActive);
+        tabBtn.classList.toggle('text-[#0E7C47]', isActive);
+        tabBtn.classList.toggle('font-semibold', isActive);
+        tabBtn.classList.toggle('border-transparent', !isActive);
+        tabBtn.classList.toggle('text-slate-500', !isActive);
+        tabBtn.classList.toggle('font-medium', !isActive);
+      });
+
+      const q = (document.getElementById('searchStandarInput')?.value || '').toLowerCase();
+      const rows = ds.rows.filter(r =>
+        r.produk.toLowerCase().includes(q) ||
+        r.kode.toLowerCase().includes(q)
+      );
+
+      const thead = document.getElementById('standarTableHead');
+      const tbody = document.getElementById('standarTableBody');
+      if (!thead || !tbody) return;
+
+      thead.innerHTML = `
+        <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+          <th class="py-3.5 px-3 text-center">No</th>
+          <th class="py-3.5 px-3 text-center">Kode</th>
+          <th class="py-3.5 px-4">Produk</th>
+          <th class="py-3.5 px-3 text-center">Ukuran Bets</th>
+          <th class="py-3.5 px-3 text-center">UOM</th>
+          <th class="py-3.5 px-3 text-center">Target/Shift (Sen-Jum)</th>
+          <th class="py-3.5 px-3 text-center">Target/Shift (Sabtu)</th>
+          <th class="py-3.5 px-3 text-center">Jumlah OPT</th>
+          <th class="py-3.5 px-3 text-center">Status</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr class="hover:bg-slate-50/90 transition-colors">
+          <td class="py-3 px-3 text-center text-slate-600 font-medium">${idx + 1}</td>
+          <td class="py-3 px-3 text-center font-bold text-slate-700">${r.kode}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${r.produk}</td>
+          <td class="py-3 px-3 text-center font-semibold text-slate-700">${r.bets}</td>
+          <td class="py-3 px-3 text-center text-slate-600">${r.uom}</td>
+          <td class="py-3 px-3 text-center font-semibold text-blue-800">${r.senJum}</td>
+          <td class="py-3 px-3 text-center font-semibold text-amber-800">${r.sabtu}</td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#EDE9FE] text-[#6D28D9] font-bold text-[11px]">${r.opt}</span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#0E7C47] border border-emerald-200 font-bold text-[10px]">Aktif</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPlanningTable() {
+      const tbody = document.getElementById('planningTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('searchPlanningInput')?.value || '').toLowerCase();
+
+      const flatRows = [];
+      Object.keys(ppicDailyScheduleByDate).sort().forEach(dateKey => {
+        const items = ppicDailyScheduleByDate[dateKey] || [];
+        items.forEach((it, idx) => {
+          flatRows.push({
+            dateKey,
+            kode: it.kode,
+            produk: it.produk,
+            proses: it.proses,
+            noBets: `${it.kode}-${dateKey.replace(/-/g, '').slice(2)}-${idx + 1}`,
+            orderQty: it.orderQty,
+            uom: it.uom
+          });
+        });
+      });
+
+      const filtered = flatRows.filter(r =>
+        r.produk.toLowerCase().includes(q) ||
+        r.kode.toLowerCase().includes(q) ||
+        r.noBets.toLowerCase().includes(q) ||
+        r.proses.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const monthName = r.dateKey.startsWith('2026-11') ? 'November 2026' : 'Desember 2026';
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors">
+            <td class="py-3 px-3 text-center text-slate-600 font-medium">${idx + 1}</td>
+            <td class="py-3 px-3 text-center font-bold text-slate-700">${r.kode}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-800">${r.produk}</div>
+              <div class="text-[10px] text-slate-400">${r.proses}</div>
+            </td>
+            <td class="py-3 px-3 text-center text-slate-700 font-medium">${r.dateKey}</td>
+            <td class="py-3 px-3 text-center font-mono text-[11px] text-slate-600">${r.noBets}</td>
+            <td class="py-3 px-3 text-center font-bold text-slate-800">${formatNumID(r.orderQty, 0)}</td>
+            <td class="py-3 px-3 text-center text-slate-600">${r.uom}</td>
+            <td class="py-3 px-3 text-center text-slate-600">${monthName}</td>
+            <td class="py-3 px-3 text-center text-slate-400">-</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-[10px]">Planned</span>
+            </td>
+            <td class="py-3 px-3 text-center text-slate-400">-</td>
+            <td class="py-3 px-3 text-center text-slate-400">-</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-[#0E7C47] border border-emerald-200 font-semibold text-[10px]">Aktif</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterPlanningTable() {
+      renderPlanningTable();
+    }
+
+    function updateAdjustedNeed(rowId, newVal) {
+      const parsed = Math.max(0, parseInt(newVal || '0', 10));
+      const safeVal = isNaN(parsed) ? 0 : parsed;
+
+      const prodRow = produksiBagianList.find(b => b.id === rowId);
+      if (prodRow) {
+        prodRow.adjustedNeed = safeVal;
+        renderManpowerView();
+        return;
+      }
+
+      Object.keys(otherDeptDatasets).forEach(deptKey => {
+        const found = (otherDeptDatasets[deptKey].rows || []).find(r => r.id === rowId);
+        if (found) {
+          found.adjustedNeed = safeVal;
+        }
+      });
+
+      if (['kebutuhan-qrd', 'kebutuhan-engineering', 'kebutuhan-supply-chain'].includes(currentView)) {
+        renderOtherDeptManpowerView(currentView);
+      }
+    }
+
+    function renderOtherDeptManpowerView(deptViewKey) {
+      const ds = otherDeptDatasets[deptViewKey] || otherDeptDatasets['kebutuhan-qrd'];
+      const startStr = document.getElementById('otherStartDate')?.value || '2026-12-01';
+      const endStr = document.getElementById('otherEndDate')?.value || startStr;
+      const periodDateKeys = buildDateRangeList(startStr, endStr);
+      const isSingleDay = periodDateKeys.length === 1;
+
+      const periodLabel = isSingleDay
+        ? formatIndonesianDate(periodDateKeys[0])
+        : `${formatIndonesianDate(periodDateKeys[0])} s.d. ${formatIndonesianDate(periodDateKeys[periodDateKeys.length - 1])}`;
+
+      const breadcrumbEl = document.getElementById('otherDeptBreadcrumb');
+      const heroTitleEl = document.getElementById('otherDeptHeroTitle');
+      const heroDescEl = document.getElementById('otherDeptHeroDesc');
+      const tableTitleEl = document.getElementById('otherDeptTableTitle');
+      const tableSubtitleEl = document.getElementById('otherDeptTableSubtitle');
+      const dividerHeaderEl = document.getElementById('qrdRekapDividerHeader');
+      const dividerTitleEl = document.getElementById('otherRekapDividerTitle');
+      const dividerDescEl = document.getElementById('otherRekapDividerDesc');
+      const tbody = document.getElementById('otherDeptTableBody');
+
+      if (breadcrumbEl) breadcrumbEl.textContent = `MANPOWER • KEBUTUHAN MP OPERASIONAL • ${ds.name.toUpperCase()}`;
+      if (heroTitleEl) heroTitleEl.textContent = `Kebutuhan MP Operasional — ${ds.name}`;
+      if (heroDescEl) heroDescEl.textContent = ds.desc;
+
+      if (deptViewKey === 'kebutuhan-qrd') {
+        if (tableTitleEl) tableTitleEl.textContent = `Rekap Struktur Departemen QR&D (Sub-Departemen & Bagian) — ${periodLabel}`;
+        if (tableSubtitleEl) tableSubtitleEl.textContent = 'Manpower Tersedia ditarik otomatis dari database karyawan aktif. Kebutuhan manpower dapat di-adjust sesuai kebutuhan.';
+        if (dividerHeaderEl) dividerHeaderEl.classList.add('hidden');
+      } else if (deptViewKey === 'kebutuhan-engineering') {
+        if (tableTitleEl) tableTitleEl.textContent = `Rekap Struktur Departemen Engineering (Bagian Teknisi) — ${periodLabel}`;
+        if (tableSubtitleEl) tableSubtitleEl.textContent = 'Manpower Tersedia ditarik otomatis dari database karyawan aktif. Kebutuhan manpower dapat di-adjust sesuai kebutuhan.';
+        if (dividerHeaderEl) dividerHeaderEl.classList.add('hidden');
+      } else {
+        if (tableTitleEl) tableTitleEl.textContent = `Daftar Sub-Departemen & Bagian — ${ds.name}`;
+        if (tableSubtitleEl) tableSubtitleEl.textContent = `Periode: ${periodLabel} • Daftar bagian & Manpower Tersedia ditarik dari database karyawan aktif.`;
+        if (dividerHeaderEl) {
+          dividerHeaderEl.classList.remove('hidden');
+          if (dividerTitleEl) dividerTitleEl.textContent = `Rekap Struktur Departemen ${ds.name} (Sub-Departemen & Bagian)`;
+          if (dividerDescEl) dividerDescEl.textContent = 'Manpower Tersedia ditarik otomatis dari database karyawan aktif. Kebutuhan manpower dapat di-adjust sesuai kebutuhan.';
+        }
+      }
+
+      if (!tbody) return;
+
+      tbody.innerHTML = ds.rows.map((r, idx) => {
+        const availableVal = Number(r.activeDbCount || 0);
+        let neededVal = 0;
+        let neededCellHtml = '';
+
+        if (r.isEngineeringRule) {
+          const dailyNeeds = periodDateKeys.map(dKey => {
+            const items = getPlannedItemsForDate(dKey);
+            const hasPrimer = items.some(it => it.proses === 'PRIMER');
+            const hasSekunder = items.some(it => it.proses === 'SEKUNDER');
+            return (hasPrimer ? 1 : 0) + (hasSekunder ? 1 : 0);
+          });
+          const peakNeed = dailyNeeds.length > 0 ? Math.max(...dailyNeeds) : 0;
+          const activeNeeds = dailyNeeds.filter(v => v > 0);
+          const avgNeed = activeNeeds.length > 0
+            ? Math.ceil(activeNeeds.reduce((a, b) => a + b, 0) / activeNeeds.length)
+            : 0;
+          neededVal = peakNeed;
+
+          neededCellHtml = isSingleDay
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-600 text-white font-bold text-xs">${peakNeed} Orang</span>`
+            : `
+              <div class="inline-flex flex-col items-center gap-0.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-bold text-xs">Tertinggi: ${peakNeed} Org</span>
+                <span class="text-[10px] text-sky-700 font-semibold">Rata-rata: ${avgNeed} Org</span>
+              </div>
+            `;
+        } else {
+          neededVal = r.adjustedNeed !== undefined ? Number(r.adjustedNeed) : availableVal;
+          neededCellHtml = `
+            <div class="inline-flex flex-col items-center gap-0.5">
+              <div class="inline-flex items-center gap-1">
+                <input type="number" min="0" value="${neededVal}" onchange="updateAdjustedNeed('${r.id}', this.value)" class="w-16 text-center border border-indigo-200 rounded-xl px-2 py-1 font-bold text-indigo-900 bg-indigo-50/40 focus:bg-white focus:outline-none focus:border-[#0E7C47]" title="Default dari DB (${availableVal} Org), dapat di-adjust" />
+                <span class="text-slate-500 font-medium">Org</span>
+              </div>
+              <span class="text-[9px] text-slate-400">Default DB: ${availableVal} Org</span>
+            </div>
+          `;
+        }
+
+        const gapVal = availableVal - neededVal;
+        const gapSigned = gapVal > 0 ? `+${gapVal} Orang` : `${gapVal} Orang`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-4 text-center text-slate-600 font-medium">${idx + 1}</td>
+            <td class="py-3 px-4 font-bold text-[#0E7C47]">${ds.name}</td>
+            <td class="py-3 px-4 font-semibold text-slate-700">${r.subDept}</td>
+            <td class="py-3 px-4 font-bold text-slate-800">${r.bagian}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-700" title="Otomatis dari database karyawan aktif">${availableVal} Orang</span>
+            </td>
+            <td class="py-3 px-4 text-center">${neededCellHtml}</td>
+            <td class="py-3 px-4 text-center font-bold text-slate-800">${gapSigned}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-50 border border-dashed border-slate-300 text-[10px] font-medium text-slate-400" title="Menunggu integrasi data presensi / inputan realisasi">Belum ada</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Single source of truth for daily PPIC schedule (YYYY-MM-DD)
+    const ppicDailyScheduleByDate = {
+      '2026-12-01': [
+        { proses: 'PENGOLAHAN', kode: 'MH', produk: 'MHS', orderQty: 2954000, uom: 'ml', senJum: '2.954.000', sabtu: '2.954.000', opt: 8 },
+        { proses: 'PRIMER', kode: 'MH', produk: 'MINYAK HERBA SINERGI', orderQty: 29540, uom: 'Pcs', senJum: '36.036', sabtu: '25.116', opt: 2 },
+        { proses: 'PRIMER', kode: 'SK', produk: 'SARI KURMA', orderQty: 20000, uom: 'Pcs', senJum: '23.760', sabtu: '16.560', opt: 5 },
+        { proses: 'SEKUNDER', kode: 'MH', produk: 'MINYAK HERBA SINERGI', orderQty: 29540, uom: 'Pcs', senJum: '39.600', sabtu: '27.600', opt: 8 }
+      ],
+      '2026-12-02': [
+        { proses: 'PRIMER', kode: 'MH', produk: 'MINYAK HERBA SINERGI', orderQty: 29540, uom: 'Pcs', senJum: '36.036', sabtu: '25.116', opt: 2 },
+        { proses: 'SEKUNDER', kode: 'SK', produk: 'SARI KURMA', orderQty: 20000, uom: 'Pcs', senJum: '20.988', sabtu: '14.628', opt: 11 }
+      ],
+      '2026-12-03': [
+        { proses: 'PENGOLAHAN', kode: 'MN', produk: 'PENGOLAHAN MHS NANO', orderQty: 2688, uom: 'Lt', senJum: '2.688,14', sabtu: '2.688,14', opt: 2 },
+        { proses: 'PRIMER', kode: 'SK', produk: 'SARI KURMA', orderQty: 20000, uom: 'Pcs', senJum: '23.760', sabtu: '16.560', opt: 5 }
+      ],
+      '2026-12-05': [
+        { proses: 'PRIMER', kode: 'SK', produk: 'SARI KURMA', orderQty: 16560, uom: 'Pcs', senJum: '23.760', sabtu: '16.560', opt: 5 },
+        { proses: 'SEKUNDER', kode: 'MH', produk: 'MINYAK HERBA SINERGI', orderQty: 27600, uom: 'Pcs', senJum: '39.600', sabtu: '27.600', opt: 8 }
+      ]
+    };
+
+    function buildAggregatedItemsFromDates(dateKeysList) {
+      const groupedMap = new Map();
+      (dateKeysList || []).forEach(dKey => {
+        const entries = getPlannedItemsForDate(dKey);
+        entries.forEach(entry => {
+          const uniqueKey = `${entry.proses}__${entry.kode}__${entry.produk}`;
+          if (!groupedMap.has(uniqueKey)) {
+            groupedMap.set(uniqueKey, {
+              proses: entry.proses,
+              kode: entry.kode,
+              produk: entry.produk,
+              uom: entry.uom,
+              senJum: entry.senJum,
+              sabtu: entry.sabtu,
+              opt: entry.opt,
+              totalOrderQty: 0,
+              dailyOrdersByDate: {}
+            });
+          }
+          const rec = groupedMap.get(uniqueKey);
+          rec.totalOrderQty += Number(entry.orderQty || 0);
+          rec.dailyOrdersByDate[dKey] = (rec.dailyOrdersByDate[dKey] || 0) + Number(entry.orderQty || 0);
+        });
+      });
+
+      return Array.from(groupedMap.values()).map(rec => ({
+        ...rec,
+        orderPpic: `${formatNumID(rec.totalOrderQty, 0)} ${rec.uom}`
+      }));
+    }
+
+    // Parse Indonesian formatted numeric string (e.g. "29.540 Pcs", "2.688,14") into JS number
+    function parseIndoNumber(val) {
+      if (typeof val === 'number') return val;
+      if (!val || val === '-') return 0;
+      const cleaned = String(val)
+        .replace(/[^0-9.,-]/g, '')
+        .replace(/\./g, '')
+        .replace(',', '.');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+
+    // Format number cleanly in Indonesian locale (max 2 decimals if fractional)
+    function formatNumID(num, maxDecimals = 2) {
+      return Number(num || 0).toLocaleString('id-ID', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDecimals
+      });
+    }
+
+    // Formula: Kebutuhan Manpower = Order PPIC / Target (Sen-Jum atau Sabtu) * Jumlah OPT
+    function calculateItemManpower(item, isSaturday = false) {
+      const orderQty = item.orderQty !== undefined ? Number(item.orderQty) : parseIndoNumber(item.orderPpic);
+      const targetQty = parseIndoNumber(isSaturday ? item.sabtu : item.senJum);
+      const optQty = Number(item.opt || 0);
+      if (targetQty <= 0) return { raw: 0, rounded: 0, targetUsed: 0, orderQty };
+      const raw = (orderQty / targetQty) * optQty;
+      return {
+        raw,
+        rounded: Math.ceil(raw),
+        targetUsed: targetQty,
+        orderQty
+      };
+    }
+
+    function renderGapBadgeHtml(gapVal) {
+      if (gapVal < 0) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">Kurang ${Math.abs(gapVal)} Org</span>`;
+      }
+      if (gapVal > 0) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[11px]">Surplus +${gapVal} Org</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-[#0E7C47] border border-emerald-200 font-bold text-[11px]">Sesuai (0)</span>`;
+    }
+
+    function formatIndonesianDate(dateStr) {
+      const parsed = new Date((dateStr || '2026-12-01') + 'T00:00:00');
+      if (isNaN(parsed.getTime())) return dateStr || '';
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      return `${days[parsed.getDay()]}, ${parsed.getDate()} ${months[parsed.getMonth()]} ${parsed.getFullYear()}`;
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar) return;
+      if (window.innerWidth < 1024) {
+        sidebar.classList.toggle('-translate-x-full');
+        if (backdrop) backdrop.classList.toggle('hidden');
+      } else {
+        isDesktopSidebarCollapsed = !isDesktopSidebarCollapsed;
+        sidebar.classList.toggle('lg:hidden', isDesktopSidebarCollapsed);
+      }
+    }
+
+    function toggleAccordion(menuId, chevId) {
+      const menu = document.getElementById(menuId);
+      const chev = document.getElementById(chevId);
+      if (menu) menu.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180');
+    }
+
+    function switchView(viewKey) {
+      currentView = viewKey;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+
+      document.querySelectorAll('.nav-leaf').forEach(btn => {
+        const isActive = btn.dataset.view === viewKey;
+        btn.classList.toggle('bg-[#E7F5EE]', isActive);
+        btn.classList.toggle('text-[#0E7C47]', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        const ind = btn.querySelector('.indicator');
+        if (ind) {
+          ind.classList.toggle('bg-[#0E7C47]', isActive);
+          ind.classList.toggle('bg-transparent', !isActive);
+        }
+      });
+
+      if (viewKey === 'dashboard-manpower') {
+        document.getElementById('view-dashboard-manpower')?.classList.remove('hidden');
+        renderDashboardManpowerView();
+      } else if (viewKey === 'kebutuhan-manpower') {
+        document.getElementById('view-kebutuhan-manpower')?.classList.remove('hidden');
+        renderManpowerView();
+      } else if (['kebutuhan-qrd', 'kebutuhan-engineering', 'kebutuhan-supply-chain'].includes(viewKey)) {
+        document.getElementById('view-kebutuhan-dept-other')?.classList.remove('hidden');
+        renderOtherDeptManpowerView(viewKey);
+      } else if (['standar-pengolahan', 'standar-primer', 'standar-sekunder'].includes(viewKey)) {
+        document.getElementById('view-standar-target')?.classList.remove('hidden');
+        renderStandarTargetView(viewKey);
+      } else if (viewKey === 'planning-produksi') {
+        document.getElementById('view-planning-produksi')?.classList.remove('hidden');
+        renderPlanningTable();
+      } else {
+        document.getElementById('view-kebutuhan-manpower')?.classList.remove('hidden');
+        renderManpowerView();
+      }
+    }
+
+    // Full Produksi Hierarchy (activeDbCount = read-only karyawan aktif dari database; adjustedNeed = default DB untuk bagian non-jadwal)
+    const produksiBagianList = [
+      { id: 'PENGOLAHAN_MAIN', subDept: 'PENGOLAHAN', bagian: 'PENGOLAHAN', hasPpicFormula: true, activeDbCount: 12 },
+      { id: 'OPERATOR_NANO', subDept: 'PENGOLAHAN', bagian: 'OPERATOR NANO', hasPpicFormula: false, activeDbCount: 2, adjustedNeed: 2 },
+      { id: 'SANITASI_PENGOLAHAN', subDept: 'PENGOLAHAN', bagian: 'SANITASI PENGOLAHAN', hasPpicFormula: false, activeDbCount: 2, adjustedNeed: 2 },
+      { id: 'PRIMER_MAIN', subDept: 'PRIMER', bagian: 'PRIMER', hasPpicFormula: true, activeDbCount: 25 },
+      { id: 'ADMIN_PRIMER', subDept: 'PRIMER', bagian: 'ADMIN PRIMER', hasPpicFormula: false, activeDbCount: 2, adjustedNeed: 2 },
+      { id: 'CHECKER_PRIMER', subDept: 'PRIMER', bagian: 'CHECKER PRIMER', hasPpicFormula: false, activeDbCount: 2, adjustedNeed: 2 },
+      { id: 'SANITASI_PRIMER', subDept: 'PRIMER', bagian: 'SANITASI PRIMER', hasPpicFormula: false, activeDbCount: 3, adjustedNeed: 3 },
+      { id: 'SEKUNDER_MAIN', subDept: 'SEKUNDER', bagian: 'SEKUNDER', hasPpicFormula: true, activeDbCount: 30 },
+      { id: 'ADMIN_SEKUNDER', subDept: 'SEKUNDER', bagian: 'ADMIN SEKUNDER', hasPpicFormula: false, activeDbCount: 2, adjustedNeed: 2 },
+      { id: 'CHECKER_SEKUNDER', subDept: 'SEKUNDER', bagian: 'CHECKER SEKUNDER', hasPpicFormula: false, activeDbCount: 3, adjustedNeed: 3 },
+      { id: 'SANITASI_SEKUNDER', subDept: 'SEKUNDER', bagian: 'SANITASI SEKUNDER', hasPpicFormula: false, activeDbCount: 3, adjustedNeed: 3 }
+    ];
+
+    let selectedProduksiSubDept = 'ALL';
+
+    // Manual daily Manpower Cleaning keyed per product per date: '${dateKey}__${proses}__${kode}__${produk}'
+    const cleaningByDateAndProduct = {
+      '2026-12-01__PRIMER__MH__MINYAK HERBA SINERGI': 1,
+      '2026-12-01__PRIMER__SK__SARI KURMA': 1,
+      '2026-12-03__PRIMER__SK__SARI KURMA': 2,
+      '2026-12-05__PRIMER__SK__SARI KURMA': 2,
+      '2026-12-06__PRIMER__SK__SARI KURMA': 3
+    };
+
+    function getProductCleaningVal(dateKey, proses, kode, produk) {
+      return Number(cleaningByDateAndProduct[`${dateKey}__${proses}__${kode}__${produk}`] || 0);
+    }
+
+    function updateProductCleaning(dateKey, proses, kode, produk, newVal) {
+      const parsed = Math.max(0, parseInt(newVal || '0', 10));
+      cleaningByDateAndProduct[`${dateKey}__${proses}__${kode}__${produk}`] = isNaN(parsed) ? 0 : parsed;
+      renderManpowerView();
+    }
+
+    // Hitung kebutuhan manpower 1 produk pada 1 tanggal spesifik (tidak menggabung lintas hari)
+    function calculateProductSingleDay(item, dateKey) {
+      const dayOrder = Number((item.dailyOrdersByDate && item.dailyOrdersByDate[dateKey]) || 0);
+      const cleaning = getProductCleaningVal(dateKey, item.proses, item.kode, item.produk);
+      if (dayOrder <= 0 && cleaning <= 0) {
+        return { active: false, prodRaw: 0, prodRounded: 0, cleaning: 0, total: 0, dayOrder: 0 };
+      }
+      const parsed = new Date(dateKey + 'T00:00:00');
+      const dow = isNaN(parsed.getTime()) ? 1 : parsed.getDay(); // 6 = Sabtu
+      const targetQty = parseIndoNumber(dow === 6 ? item.sabtu : item.senJum);
+      const optQty = Number(item.opt || 0);
+      const prodRaw = (dayOrder > 0 && targetQty > 0) ? (dayOrder / targetQty) * optQty : 0;
+      const prodRounded = prodRaw > 0 ? Math.ceil(prodRaw) : 0;
+      return {
+        active: dayOrder > 0 || cleaning > 0,
+        prodRaw,
+        prodRounded,
+        cleaning,
+        total: prodRounded + cleaning,
+        dayOrder
+      };
+    }
+
+    function getProcessBadgeHtml(proses) {
+      if (proses === 'PENGOLAHAN') {
+        return `<span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-[#0E7C47] border border-emerald-200/80 font-bold text-[10px] tracking-wide">PENGOLAHAN</span>`;
+      }
+      if (proses === 'PRIMER') {
+        return `<span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200/80 font-bold text-[10px] tracking-wide">PRIMER</span>`;
+      }
+      return `<span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200/80 font-bold text-[10px] tracking-wide">SEKUNDER</span>`;
+    }
+
+    function renderManpowerView() {
+      const searchQ = (document.getElementById('searchMpInput')?.value || '').toLowerCase();
+      const thead = document.getElementById('mpTableHead');
+      const tbody = document.getElementById('mpTableBody');
+
+      const startStr = document.getElementById('filterStartDate')?.value || '2026-12-01';
+      const endStr = document.getElementById('filterEndDate')?.value || startStr;
+      const periodDateKeys = buildDateRangeList(startStr, endStr);
+      const isSingleDay = periodDateKeys.length === 1;
+      const isRangeMode = !isSingleDay;
+
+      const firstDateObj = new Date(periodDateKeys[0] + 'T00:00:00');
+      const isSaturdaySelected = isSingleDay && firstDateObj.getDay() === 6;
+      const isSundaySelected = isSingleDay && firstDateObj.getDay() === 0;
+
+      const periodLabel = isSingleDay
+        ? formatIndonesianDate(periodDateKeys[0])
+        : `${formatIndonesianDate(periodDateKeys[0])} s.d. ${formatIndonesianDate(periodDateKeys[periodDateKeys.length - 1])}`;
+
+      const rawAggregated = buildAggregatedItemsFromDates(periodDateKeys);
+      const filteredItems = rawAggregated.filter(item =>
+        (selectedProduksiSubDept === 'ALL' || item.proses === selectedProduksiSubDept) &&
+        (
+          item.produk.toLowerCase().includes(searchQ) ||
+          item.kode.toLowerCase().includes(searchQ) ||
+          item.proses.toLowerCase().includes(searchQ)
+        )
+      );
+
+      const allProcesses = [
+        { key: 'PENGOLAHAN', mainId: 'PENGOLAHAN_MAIN', label: 'Sub-Dept Pengolahan • Bagian Pengolahan', rowBg: 'bg-emerald-50/70', textCol: 'text-[#0E7C47]' },
+        { key: 'PRIMER', mainId: 'PRIMER_MAIN', label: 'Sub-Dept Primer • Bagian Primer', rowBg: 'bg-blue-50/70', textCol: 'text-blue-800' },
+        { key: 'SEKUNDER', mainId: 'SEKUNDER_MAIN', label: 'Sub-Dept Sekunder • Bagian Sekunder', rowBg: 'bg-amber-50/70', textCol: 'text-amber-800' }
+      ];
+      const processes = allProcesses.filter(p => selectedProduksiSubDept === 'ALL' || p.key === selectedProduksiSubDept);
+
+      // Compute strictly per-day metrics per product and per process
+      const procDailyTotals = { PENGOLAHAN: {}, PRIMER: {}, SEKUNDER: {} };
+      const procDailyCleaningTotals = { PENGOLAHAN: {}, PRIMER: {}, SEKUNDER: {} };
+      const processAvgTotals = { PENGOLAHAN: 0, PRIMER: 0, SEKUNDER: 0 };
+      const processPeakTotals = { PENGOLAHAN: 0, PRIMER: 0, SEKUNDER: 0 };
+
+      processes.forEach(proc => {
+        periodDateKeys.forEach(dKey => {
+          procDailyTotals[proc.key][dKey] = 0;
+          procDailyCleaningTotals[proc.key][dKey] = 0;
+        });
+      });
+
+      filteredItems.forEach(item => {
+        item._byDate = {};
+        let actDays = 0;
+        let sumProdRaw = 0;
+        let peakProd = 0;
+        let actCleanDays = 0;
+        let sumClean = 0;
+        let peakClean = 0;
+
+        periodDateKeys.forEach(dKey => {
+          const dCalc = calculateProductSingleDay(item, dKey);
+          item._byDate[dKey] = dCalc;
+          if (procDailyTotals[item.proses] && procDailyTotals[item.proses][dKey] !== undefined) {
+            procDailyTotals[item.proses][dKey] += dCalc.total;
+            procDailyCleaningTotals[item.proses][dKey] += dCalc.cleaning;
+          }
+          if (dCalc.dayOrder > 0) {
+            actDays++;
+            sumProdRaw += dCalc.prodRaw;
+            peakProd = Math.max(peakProd, dCalc.prodRounded);
+          }
+          if (dCalc.cleaning > 0) {
+            actCleanDays++;
+            sumClean += dCalc.cleaning;
+            peakClean = Math.max(peakClean, dCalc.cleaning);
+          }
+        });
+
+        item._prodAvgRaw = actDays > 0 ? (sumProdRaw / actDays) : 0;
+        item._prodAvgRounded = actDays > 0 ? Math.ceil(item._prodAvgRaw) : 0;
+        item._prodPeakRounded = peakProd;
+        item._prodActiveDays = actDays;
+        item._cleanAvgRaw = actCleanDays > 0 ? (sumClean / actCleanDays) : 0;
+        item._cleanAvgRounded = actCleanDays > 0 ? Math.ceil(item._cleanAvgRaw) : 0;
+        item._cleanPeakRounded = peakClean;
+        item._cleanActiveDays = actCleanDays;
+      });
+
+      processes.forEach(proc => {
+        const dayVals = periodDateKeys.map(dKey => procDailyTotals[proc.key][dKey] || 0);
+        const activeDayVals = dayVals.filter(v => v > 0);
+        processPeakTotals[proc.key] = dayVals.length > 0 ? Math.max(...dayVals) : 0;
+        processAvgTotals[proc.key] = activeDayVals.length > 0
+          ? Math.ceil(activeDayVals.reduce((s, v) => s + v, 0) / activeDayVals.length)
+          : 0;
+      });
+
+      const visibleBagian = produksiBagianList.filter(b => selectedProduksiSubDept === 'ALL' || b.subDept === selectedProduksiSubDept);
+      const totalAvailableAll = visibleBagian.reduce((sum, b) => sum + b.activeDbCount, 0);
+
+      // Total Kebutuhan = proses utama (dari jadwal PPIC + cleaning tiap produk) + bagian non-jadwal (default DB yg bisa di-adjust)
+      const nonScheduleNeedAll = visibleBagian
+        .filter(b => !b.hasPpicFormula)
+        .reduce((sum, b) => sum + (b.adjustedNeed !== undefined ? b.adjustedNeed : b.activeDbCount), 0);
+      const totalAvgAll = processes.reduce((sum, p) => sum + processAvgTotals[p.key], 0) + nonScheduleNeedAll;
+      const totalPeakAll = processes.reduce((sum, p) => sum + processPeakTotals[p.key], 0) + nonScheduleNeedAll;
+      const totalGapAll = totalAvailableAll - totalPeakAll;
+
+      document.getElementById('kpiActiveProducts').textContent = `${filteredItems.length} Produk`;
+      document.getElementById('kpiPeriodSubtitle').textContent = periodLabel.toUpperCase();
+      document.getElementById('kpiTotalExisting').textContent = `${totalAvailableAll} Orang`;
+
+      const neededTitleEl = document.getElementById('kpiTotalNeededTitle');
+      if (isRangeMode) {
+        if (neededTitleEl) neededTitleEl.textContent = 'Total Kebutuhan Manpower Rata-rata';
+        document.getElementById('kpiTotalNeeded').innerHTML = `
+          <span>${totalAvgAll} Orang</span>
+          <span class="block text-xs font-semibold text-amber-100 mt-1">Tertinggi: ${totalPeakAll} Orang</span>
+        `;
+      } else {
+        if (neededTitleEl) neededTitleEl.textContent = 'Total Kebutuhan Manpower';
+        document.getElementById('kpiTotalNeeded').innerHTML = `<span>${totalPeakAll} Orang</span>`;
+      }
+
+      const gapSign = totalGapAll > 0 ? `+${totalGapAll}` : `${totalGapAll}`;
+      document.getElementById('kpiTotalGap').textContent = `${gapSign} Orang`;
+      const gapBadgeEl = document.getElementById('kpiGapBadge');
+      if (gapBadgeEl) {
+        if (totalGapAll < 0) gapBadgeEl.textContent = `KURANG ${Math.abs(totalGapAll)} ORANG`;
+        else if (totalGapAll > 0) gapBadgeEl.textContent = `SURPLUS +${totalGapAll} ORANG`;
+        else gapBadgeEl.textContent = 'PAS / SEIMBANG';
+      }
+
+      const targetTypeNote = isSingleDay
+        ? (isSaturdaySelected ? ' • Acuan Target: Sabtu' : (isSundaySelected ? ' • Hari Minggu (Acuan Sen-Jum)' : ' • Acuan Target: Senin-Jumat'))
+        : ` • Rentang ${periodDateKeys.length} Hari`;
+      document.getElementById('mpSectionTitle').textContent = `Daftar Produk Terjadwal & Kebutuhan Manpower — ${periodLabel}${targetTypeNote}`;
+
+      // Table Header
+      if (isRangeMode) {
+        const dateHeadersHtml = periodDateKeys.map(dKey => {
+          const info = formatShortColDate(dKey);
+          const colBg = info.dow === 0 ? 'bg-rose-50/70 text-rose-500' : (info.dow === 6 ? 'bg-amber-50/60 text-amber-800' : '');
+          return `<th class="py-2.5 px-2 text-center min-w-[58px] ${colBg}">${info.top}<br><span class="text-[10px] font-normal">(${info.sub})</span></th>`;
+        }).join('');
+        thead.innerHTML = `
+          <tr class="bg-slate-50/90 text-slate-700 font-bold border-b border-slate-200">
+            <th class="py-3.5 px-3 text-center">No</th>
+            <th class="py-3.5 px-3 text-center">Proses</th>
+            <th class="py-3.5 px-4 min-w-[180px]">Produk & Kode Produk<br><span class="text-[10px] font-normal text-emerald-600">(Planning Produksi)</span></th>
+            <th class="py-3.5 px-3 text-center min-w-[110px]">Order PPIC<br><span class="text-[10px] font-normal text-emerald-600">(Total Rentang)</span></th>
+            <th class="py-3.5 px-3 text-center min-w-[95px]">Target/Shift<br><span class="text-[10px] font-normal text-blue-600">(Sen-Jum)</span></th>
+            <th class="py-3.5 px-3 text-center min-w-[95px]">Target/Shift<br><span class="text-[10px] font-normal text-blue-600">(Sabtu)</span></th>
+            ${dateHeadersHtml}
+            <th class="py-3.5 px-3 text-center">OPT</th>
+            <th class="py-3.5 px-3 text-center min-w-[125px] bg-sky-50/80 text-sky-900">Rata-rata Kebutuhan<br><span class="text-[10px] font-normal text-sky-600">(÷ Hari Aktif)</span></th>
+          </tr>
+        `;
+      } else {
+        const senJumHighlight = !isSaturdaySelected ? 'bg-blue-50/70 text-blue-900' : '';
+        const sabtuHighlight = isSaturdaySelected ? 'bg-blue-50/70 text-blue-900' : '';
+        thead.innerHTML = `
+          <tr class="bg-slate-50/90 text-slate-700 font-bold border-b border-slate-200">
+            <th class="py-3.5 px-3 text-center">No</th>
+            <th class="py-3.5 px-3 text-center">Proses</th>
+            <th class="py-3.5 px-4">Produk & Kode Produk<br><span class="text-[10px] font-normal text-emerald-600">(Planning Produksi)</span></th>
+            <th class="py-3.5 px-3 text-center">Order PPIC<br><span class="text-[10px] font-normal text-emerald-600">(Harian)</span></th>
+            <th class="py-3.5 px-3 text-center ${senJumHighlight}">Target/Team/Shift<br><span class="text-[10px] font-normal text-blue-600">(Sen-Jum) ${!isSaturdaySelected ? '✓ Aktif' : ''}</span></th>
+            <th class="py-3.5 px-3 text-center ${sabtuHighlight}">Target/Team/Shift<br><span class="text-[10px] font-normal text-blue-600">(Sabtu) ${isSaturdaySelected ? '✓ Aktif' : ''}</span></th>
+            <th class="py-3.5 px-3 text-center">Jumlah OPT<br><span class="text-[10px] font-normal text-blue-600">(Standar Target)</span></th>
+            <th class="py-3.5 px-4 text-center bg-indigo-50/70 text-indigo-900">Kebutuhan Manpower<br><span class="text-[10px] font-normal text-indigo-600">(Order / Target × OPT)</span></th>
+          </tr>
+        `;
+      }
+
+      let rowCounter = 1;
+      let htmlRows = '';
+      const colSpanMain = isRangeMode ? (7 + periodDateKeys.length) : 7;
+
+      processes.forEach(proc => {
+        const groupItems = filteredItems.filter(it => it.proses === proc.key);
+
+        groupItems.forEach(item => {
+          const singleDateKey = periodDateKeys[0];
+          const singleCalc = item._byDate[singleDateKey] || { prodRaw: 0, prodRounded: 0, cleaning: 0 };
+
+          const prodDayCells = isRangeMode
+            ? periodDateKeys.map(dKey => {
+                const dc = item._byDate[dKey];
+                if (!dc || dc.prodRounded <= 0) return `<td class="py-3 px-2 text-center"><span class="text-slate-300">-</span></td>`;
+                return `<td class="py-3 px-2 text-center"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-[#0E7C47] font-bold text-[10px]">${dc.prodRounded}</span></td>`;
+              }).join('')
+            : '';
+
+          const prodResultCells = isRangeMode
+            ? `
+              <td class="py-3.5 px-3 text-center bg-sky-50/30 text-slate-400 font-semibold">-</td>
+            `
+            : `
+              <td class="py-3.5 px-4 text-center bg-indigo-50/30">
+                <div class="inline-flex flex-col items-center">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-600 text-white font-bold text-xs shadow-xs">${singleCalc.prodRounded} Orang</span>
+                </div>
+              </td>
+            `;
+
+          htmlRows += `
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-3.5 px-3 text-center text-slate-600 font-medium">${rowCounter++}</td>
+              <td class="py-3.5 px-3 text-center">${getProcessBadgeHtml(item.proses)}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-800">${item.produk}</div>
+                <div class="text-[10px] text-slate-400 font-medium">Kode Produk: <span class="text-slate-600 font-semibold">${item.kode}</span></div>
+              </td>
+              <td class="py-3.5 px-3 text-center font-bold text-slate-800">${item.orderPpic}</td>
+              <td class="py-3.5 px-3 text-center font-semibold text-slate-700">${item.senJum}</td>
+              <td class="py-3.5 px-3 text-center font-semibold text-slate-700">${item.sabtu}</td>
+              ${prodDayCells}
+              <td class="py-3.5 px-3 text-center">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#EDE9FE] text-[#6D28D9] font-bold text-[11px]">${item.opt}</span>
+              </td>
+              ${prodResultCells}
+            </tr>
+          `;
+
+          // Paired MANPOWER CLEANING manual daily input row for EVERY scheduled product in EVERY process
+          const safeProdukArg = item.produk.replace(/'/g, "\\'");
+          if (isRangeMode) {
+            const cleanDayInputs = periodDateKeys.map(dKey => {
+              const cVal = getProductCleaningVal(dKey, item.proses, item.kode, item.produk);
+              return `
+                <td class="py-2.5 px-1.5 text-center">
+                  <input type="number" min="0" value="${cVal}" onchange="updateProductCleaning('${dKey}', '${item.proses}', '${item.kode}', '${safeProdukArg}', this.value)" class="w-11 text-center border ${cVal > 0 ? 'border-teal-400 bg-white text-teal-900' : 'border-slate-200 bg-white/80 text-slate-500'} rounded-md px-0.5 py-1 font-bold text-[10px] focus:outline-none focus:border-[#0E7C47]" title="Cleaning ${item.produk} (${dKey})" />
+                </td>
+              `;
+            }).join('');
+
+            htmlRows += `
+              <tr class="bg-teal-50/55 border-b border-teal-100">
+                <td class="py-2.5 px-3 text-center text-teal-700 font-semibold">↳</td>
+                <td class="py-2.5 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-bold text-[9px] tracking-wide">CLEANING</span>
+                </td>
+                <td class="py-2.5 px-4">
+                  <div class="font-semibold text-teal-950 text-[11px]">MANPOWER CLEANING — ${item.produk}</div>
+                  <div class="text-[10px] text-teal-700">Input Manual Harian (${item.proses})</div>
+                </td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                ${cleanDayInputs}
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center bg-sky-50/30 text-slate-400 font-semibold">-</td>
+              </tr>
+            `;
+          } else {
+            htmlRows += `
+              <tr class="bg-teal-50/55 border-b border-teal-100">
+                <td class="py-2.5 px-3 text-center text-teal-700 font-semibold">↳</td>
+                <td class="py-2.5 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-bold text-[9px] tracking-wide">CLEANING</span>
+                </td>
+                <td class="py-2.5 px-4">
+                  <div class="font-semibold text-teal-950 text-[11px]">MANPOWER CLEANING — ${item.produk}</div>
+                  <div class="text-[10px] text-teal-700">Input Manual Harian (${item.proses})</div>
+                </td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-3 text-center text-slate-400">-</td>
+                <td class="py-2.5 px-4 text-center bg-teal-100/40">
+                  <div class="inline-flex items-center gap-1.5">
+                    <input type="number" min="0" value="${singleCalc.cleaning}" onchange="updateProductCleaning('${singleDateKey}', '${item.proses}', '${item.kode}', '${safeProdukArg}', this.value)" class="w-16 text-center border border-teal-300 rounded-xl px-2 py-1 font-bold text-slate-800 bg-white focus:outline-none focus:border-[#0E7C47]" />
+                    <span class="text-xs font-semibold text-teal-900">Orang</span>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+        });
+
+        // Subtotal row per Process (showing Total Kebutuhan Manpower per proses including each date in range mode)
+        const mainBagianObj = produksiBagianList.find(b => b.id === proc.mainId);
+        const availableVal = mainBagianObj ? mainBagianObj.activeDbCount : 0;
+        const avgProcVal = processAvgTotals[proc.key];
+        const peakProcVal = processPeakTotals[proc.key];
+        const gapProcVal = availableVal - peakProcVal;
+        const gapProcStr = gapProcVal > 0 ? `+${gapProcVal} Org` : `${gapProcVal} Org`;
+        const gapProcClass = gapProcVal < 0
+          ? 'bg-rose-100 text-rose-800 border-rose-200'
+          : (gapProcVal > 0 ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-emerald-100 text-[#0E7C47] border-emerald-200');
+
+        if (isRangeMode) {
+          const dayGapEntries = periodDateKeys.map(dKey => {
+            const dt = procDailyTotals[proc.key][dKey] || 0;
+            // Gap harian: jika Manpower Tersedia > kebutuhan maka (+), jika lebih kecil maka (-)
+            const gapDay = dt > 0 ? (availableVal - dt) : null;
+            return { dKey, dt, gapDay };
+          });
+          // Gap kekurangan terbesar = nilai (availableVal - dt) paling kecil/negatif
+          const activeGaps = dayGapEntries.filter(g => g.gapDay !== null);
+          const lowestGapVal = activeGaps.length > 0 ? Math.min(...activeGaps.map(g => g.gapDay)) : null;
+
+          const procDayTotalCells = dayGapEntries.map(({ dt, gapDay }) => {
+            if (dt <= 0) {
+              return `<td class="py-3 px-2 text-center font-bold ${proc.textCol}">-</td>`;
+            }
+            const isHighestGap = lowestGapVal !== null && gapDay === lowestGapVal;
+            const gapText = gapDay > 0 ? `+${gapDay}` : `${gapDay}`;
+            const gapColorClass = isHighestGap ? 'text-rose-600 font-extrabold' : 'text-slate-500 font-semibold';
+            return `
+              <td class="py-2.5 px-2 text-center font-bold ${proc.textCol}">
+                <div>${dt}</div>
+                <div class="text-[10px] leading-tight mt-0.5 ${gapColorClass}">(${gapText})</div>
+              </td>
+            `;
+          }).join('');
+          htmlRows += `
+            <tr class="${proc.rowBg} border-t border-b border-slate-200/90 font-bold">
+              <td colspan="6" class="py-3 px-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 ${proc.textCol}">
+                  <span>Total Kebutuhan ${proc.label} <span class="text-[11px] font-medium text-slate-500">(${groupItems.length} produk + cleaning)</span></span>
+                  <span class="text-[11px] font-semibold text-slate-600">Tersedia: ${availableVal} Org • Gap: <span class="px-2 py-0.5 rounded border ${gapProcClass}">${gapProcStr}</span></span>
+                </div>
+              </td>
+              ${procDayTotalCells}
+              <td class="py-3 px-2 text-center text-slate-400">-</td>
+              <td class="py-3 px-3 text-center text-sky-900">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-800 font-bold text-xs shadow-xs">${avgProcVal} Org</span>
+              </td>
+            </tr>
+          `;
+        } else {
+          htmlRows += `
+            <tr class="${proc.rowBg} border-t border-b border-slate-200/90 font-bold">
+              <td colspan="${colSpanMain}" class="py-3 px-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 ${proc.textCol}">
+                    <span>Total Kebutuhan ${proc.label}</span>
+                    <span class="text-[11px] font-medium text-slate-500">(${groupItems.length} produk terjadwal + cleaning)</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 text-xs">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-slate-500 font-medium">Manpower Tersedia:</span>
+                      <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-800 font-bold">${availableVal} Org</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-slate-500 font-medium">Gap:</span>
+                      <span class="px-2.5 py-0.5 rounded-md border font-bold text-[11px] ${gapProcClass}">${gapProcStr}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-center ${proc.textCol}">
+                <span class="inline-block px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 font-bold text-xs shadow-xs">Total: ${peakProcVal} Org</span>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      tbody.innerHTML = htmlRows;
+
+      const summaryHead = document.getElementById('mpSummaryComparisonHead');
+      const summaryBody = document.getElementById('mpSummaryComparisonBody');
+      if (summaryHead && summaryBody) {
+        summaryHead.innerHTML = isRangeMode
+          ? `
+            <th class="py-3.5 px-4">Sub-Departemen</th>
+            <th class="py-3.5 px-4">Bagian</th>
+            <th class="py-3.5 px-4 text-center">Manpower Tersedia</th>
+            <th class="py-3.5 px-4 text-center">Rata-rata Kebutuhan</th>
+            <th class="py-3.5 px-4 text-center">Kebutuhan Tertinggi</th>
+            <th class="py-3.5 px-4 text-center">Gap / Selisih</th>
+            <th class="py-3.5 px-4 text-center">Realisasi Manpower<br><span class="text-[10px] font-normal text-slate-400">(Presensi / Inputan)</span></th>
+          `
+          : `
+            <th class="py-3.5 px-4">Sub-Departemen</th>
+            <th class="py-3.5 px-4">Bagian</th>
+            <th class="py-3.5 px-4 text-center">Manpower Tersedia</th>
+            <th class="py-3.5 px-4 text-center">Kebutuhan Manpower</th>
+            <th class="py-3.5 px-4 text-center">Gap / Selisih</th>
+            <th class="py-3.5 px-4 text-center">Realisasi Manpower<br><span class="text-[10px] font-normal text-slate-400">(Presensi / Inputan)</span></th>
+          `;
+
+        summaryBody.innerHTML = visibleBagian.map(b => {
+          const avail = b.activeDbCount;
+          const isMainProcess = ['PENGOLAHAN', 'PRIMER', 'SEKUNDER'].includes(b.bagian);
+          let avgNeed = 0;
+          let peakNeed = 0;
+          let needCellHtml = '';
+
+          if (b.hasPpicFormula) {
+            avgNeed = processAvgTotals[b.bagian] || 0;
+            peakNeed = processPeakTotals[b.bagian] || 0;
+            needCellHtml = isRangeMode
+              ? `<td class="py-3 px-4 text-center font-bold text-sky-800">${avgNeed} Orang</td><td class="py-3 px-4 text-center font-bold text-indigo-800">${peakNeed} Orang</td>`
+              : `<td class="py-3 px-4 text-center font-bold text-indigo-800">${peakNeed} Orang</td>`;
+          } else {
+            const val = b.adjustedNeed !== undefined ? b.adjustedNeed : avail;
+            avgNeed = val;
+            peakNeed = val;
+            const inputHtml = `
+              <div class="inline-flex items-center gap-1">
+                <input type="number" min="0" value="${val}" onchange="updateAdjustedNeed('${b.id}', this.value)" class="w-16 text-center border border-indigo-200 rounded-xl px-2 py-1 font-bold text-indigo-900 bg-indigo-50/40 focus:bg-white focus:outline-none focus:border-[#0E7C47]" />
+                <span class="text-slate-500 font-medium">Org</span>
+              </div>
+            `;
+            needCellHtml = isRangeMode
+              ? `<td class="py-3 px-4 text-center">${inputHtml}</td><td class="py-3 px-4 text-center font-semibold text-slate-400">${isMainProcess ? `${peakNeed} Orang` : '-'}</td>`
+              : `<td class="py-3 px-4 text-center">${inputHtml}</td>`;
+          }
+
+          const gap = avail - peakNeed;
+          const gapText = gap > 0 ? `+${gap} Orang` : `${gap} Orang`;
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3 px-4 font-semibold text-slate-700">${b.subDept}</td>
+              <td class="py-3 px-4 font-bold text-slate-800">${b.bagian}</td>
+              <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-700">${avail} Orang</span></td>
+              ${needCellHtml}
+              <td class="py-3 px-4 text-center font-bold text-slate-800">${gapText}</td>
+              <td class="py-3 px-4 text-center"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-50 border border-dashed border-slate-300 text-[10px] font-medium text-slate-400">Belum ada</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // Simulasi data bulanan (Jan - Des 2026) untuk rancangan awal Dashboard Pemenuhan Manpower
+    const monthlyFulfillmentMockByDept = {
+      PRODUKSI: {
+        available: [84, 84, 85, 85, 86, 86, 86, 86, 86, 86, 86, 86],
+        needed:    [78, 82, 88, 84, 80, 90, 92, 85, 83, 89, 87, 84]
+      },
+      QRD: {
+        available: [19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19],
+        needed:    [18, 19, 20, 19, 19, 21, 20, 19, 19, 20, 19, 19]
+      },
+      ENGINEERING: {
+        available: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+        needed:    [6, 7, 8, 8, 7, 9, 8, 8, 7, 8, 8, 6]
+      },
+      SUPPLY_CHAIN: {
+        available: [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],
+        needed:    [16, 17, 18, 17, 17, 18, 19, 17, 17, 18, 17, 17]
+      }
+    };
+
+    const weeklyFulfillmentMockByDept = {
+      PRODUKSI: {
+        available: [86, 86, 86, 86],
+        needed:    [84, 89, 82, 87]
+      },
+      QRD: {
+        available: [19, 19, 19, 19],
+        needed:    [19, 20, 18, 19]
+      },
+      ENGINEERING: {
+        available: [8, 8, 8, 8],
+        needed:    [7, 8, 7, 8]
+      },
+      SUPPLY_CHAIN: {
+        available: [17, 17, 17, 17],
+        needed:    [17, 18, 16, 17]
+      }
+    };
+
+    const dailyFulfillmentMockByDept = {
+      PRODUKSI: {
+        available: [86, 86, 86, 86, 86, 86],
+        needed:    [81, 88, 85, 83, 90, 76]
+      },
+      QRD: {
+        available: [19, 19, 19, 19, 19, 19],
+        needed:    [19, 20, 19, 18, 19, 17]
+      },
+      ENGINEERING: {
+        available: [8, 8, 8, 8, 8, 8],
+        needed:    [8, 8, 7, 8, 8, 6]
+      },
+      SUPPLY_CHAIN: {
+        available: [17, 17, 17, 17, 17, 17],
+        needed:    [17, 18, 17, 17, 18, 15]
+      }
+    };
+
+    function renderDashboardManpowerView() {
+      const deptKey = document.getElementById('dashMpDeptFilter')?.value || 'ALL';
+      const periodMode = document.getElementById('dashMpPeriodFilter')?.value || 'BULANAN';
+      const deptKeys = deptKey === 'ALL' ? Object.keys(monthlyFulfillmentMockByDept) : [deptKey];
+
+      let labelsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      let labelsFull = ['Januari 2026', 'Februari 2026', 'Maret 2026', 'April 2026', 'Mei 2026', 'Juni 2026', 'Juli 2026', 'Agustus 2026', 'September 2026', 'Oktober 2026', 'November 2026', 'Desember 2026'];
+      let sourceMap = monthlyFulfillmentMockByDept;
+      let periodWord = '1 Tahun';
+
+      const barTitleEl = document.getElementById('dashMpBarChartTitle');
+      const tableTitleEl = document.getElementById('dashMpTableTitle');
+      const tablePeriodColEl = document.getElementById('dashMpTablePeriodCol');
+
+      if (periodMode === 'MINGGUAN') {
+        labelsShort = ['Mgg 1', 'Mgg 2', 'Mgg 3', 'Mgg 4'];
+        labelsFull = ['Minggu 1 (Des 2026)', 'Minggu 2 (Des 2026)', 'Minggu 3 (Des 2026)', 'Minggu 4 (Des 2026)'];
+        sourceMap = weeklyFulfillmentMockByDept;
+        periodWord = '4 Minggu';
+        if (barTitleEl) barTitleEl.textContent = 'Perbandingan Manpower Tersedia vs Kebutuhan (Per Minggu)';
+        if (tableTitleEl) tableTitleEl.textContent = 'Rekap Pemenuhan Manpower Mingguan';
+        if (tablePeriodColEl) tablePeriodColEl.textContent = 'Minggu';
+      } else if (periodMode === 'HARIAN') {
+        labelsShort = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        labelsFull = ['Senin, 1 Des 2026', 'Selasa, 2 Des 2026', 'Rabu, 3 Des 2026', 'Kamis, 4 Des 2026', 'Jumat, 5 Des 2026', 'Sabtu, 6 Des 2026'];
+        sourceMap = dailyFulfillmentMockByDept;
+        periodWord = '6 Hari';
+        if (barTitleEl) barTitleEl.textContent = 'Perbandingan Manpower Tersedia vs Kebutuhan (Per Hari)';
+        if (tableTitleEl) tableTitleEl.textContent = 'Rekap Pemenuhan Manpower Harian';
+        if (tablePeriodColEl) tablePeriodColEl.textContent = 'Tanggal';
+      } else {
+        if (barTitleEl) barTitleEl.textContent = 'Perbandingan Manpower Tersedia vs Kebutuhan (Jan–Des)';
+        if (tableTitleEl) tableTitleEl.textContent = 'Rekap Pemenuhan Manpower Bulanan';
+        if (tablePeriodColEl) tablePeriodColEl.textContent = 'Bulan';
+      }
+
+      const series = labelsShort.map((mLabel, idx) => {
+        const available = deptKeys.reduce((s, dk) => s + sourceMap[dk].available[idx], 0);
+        const needed = deptKeys.reduce((s, dk) => s + sourceMap[dk].needed[idx], 0);
+        const gap = available - needed;
+        const pct = needed > 0 ? Math.round((available / needed) * 1000) / 10 : 100;
+        return { mLabel, mFull: labelsFull[idx], available, needed, gap, pct };
+      });
+
+      const totalAvailableYear = series.reduce((s, r) => s + r.available, 0);
+      const totalNeededYear = series.reduce((s, r) => s + r.needed, 0);
+      const absorptionPct = totalAvailableYear > 0 ? ((totalNeededYear / totalAvailableYear) * 100).toFixed(1) : '0.0';
+
+      const kpiGrid = document.getElementById('dashMpKpiGrid');
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-br from-[#0F7B46] to-[#179658] p-5 text-white kpi-card-shadow">
+            <div class="text-xs font-medium text-emerald-100">Persentase Penyerapan Manpower</div>
+            <div class="text-2xl sm:text-3xl font-bold mt-1.5">${absorptionPct}%</div>
+            <div class="text-[10px] text-emerald-100/90 uppercase tracking-wider mt-1">KEBUTUHAN (${periodWord.toUpperCase()}) ÷ TERSEDIA (${periodWord.toUpperCase()}) × 100%</div>
+          </div>
+        `;
+      }
+
+      const maxVal = Math.max(...series.map(r => Math.max(r.available, r.needed)), 1);
+      const barChart = document.getElementById('dashMpBarChart');
+      if (barChart) {
+        barChart.innerHTML = `
+          <div class="min-w-[300px] h-[250px] flex items-end justify-between gap-2 px-2 pb-2 border-b border-slate-200">
+            ${series.map(r => {
+              const availH = Math.max(8, Math.round((r.available / maxVal) * 185));
+              const needH = Math.max(8, Math.round((r.needed / maxVal) * 185));
+              return `
+                <div class="flex-1 flex flex-col items-center gap-1.5">
+                  <div class="flex items-end gap-1 h-[195px]">
+                    <div class="w-2.5 sm:w-3 rounded-t-md bg-[#0E7C47] transition-all" style="height:${availH}px" title="${r.mFull} — Tersedia: ${r.available} Org"></div>
+                    <div class="w-2.5 sm:w-3 rounded-t-md ${r.gap < 0 ? 'bg-rose-500' : 'bg-indigo-500'} transition-all" style="height:${needH}px" title="${r.mFull} — Kebutuhan: ${r.needed} Org"></div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-slate-600">${r.mLabel}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const pctBars = document.getElementById('dashMpFulfillmentBars');
+      if (pctBars) {
+        pctBars.innerHTML = series.map(r => {
+          const barWidth = Math.min(100, r.pct);
+          const colorClass = r.pct < 100 ? 'bg-rose-500' : 'bg-[#0E7C47]';
+          const textClass = r.pct < 100 ? 'text-rose-600' : 'text-[#0E7C47]';
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-slate-700">${r.mFull}</span>
+                <span class="font-bold ${textClass}">${r.pct.toFixed(1)}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full ${colorClass}" style="width:${barWidth}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const monthlyBody = document.getElementById('dashMpMonthlyTableBody');
+      if (monthlyBody) {
+        monthlyBody.innerHTML = series.map(r => {
+          const gapText = r.gap > 0 ? `+${r.gap} Orang` : `${r.gap} Orang`;
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3 px-4 font-bold text-slate-800">${r.mFull}</td>
+              <td class="py-3 px-4 text-center font-semibold text-slate-700">${r.available} Orang</td>
+              <td class="py-3 px-4 text-center font-semibold text-indigo-700">${r.needed} Orang</td>
+              <td class="py-3 px-4 text-center font-bold ${r.gap < 0 ? 'text-rose-600' : 'text-slate-800'}">${gapText}</td>
+              <td class="py-3 px-4 text-center font-bold ${r.pct < 100 ? 'text-rose-600' : 'text-[#0E7C47]'}">${r.pct.toFixed(1)}%</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-50 border border-dashed border-slate-300 text-[10px] font-medium text-slate-400">Belum ada</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function syncFromProduction() {
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.add('animate-spin');
+      setTimeout(() => {
+        if (icon) icon.classList.remove('animate-spin');
+        renderManpowerView();
+        showToast('Data Planning PPIC & Standar Target Produksi berhasil diperbarui');
+      }, 450);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 fade-in pointer-events-auto border border-slate-700';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    // Initialize default view on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStandarTargetView('standar-pengolahan');
+      renderPlanningTable();
+      switchView('kebutuhan-manpower');
+    });
+  </script>
+</body>
+</html>
